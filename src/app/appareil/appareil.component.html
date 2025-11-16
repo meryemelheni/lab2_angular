@@ -1,0 +1,12 @@
+<div class="card mb-3">
+  <div class="card-body" [ngClass]="{'bg-success': appareilStatus === 'Allumé', 'bg-danger': appareilStatus === 'Eteint'}">
+    <h5 class="card-title text-white">
+      <input type="text" [(ngModel)]="appareilName" class="form-control mb-2" />
+    </h5>
+    <p class="card-text text-white">{{ appareilName }} - {{ getStatus() }}</p>
+    <button class="btn btn-sm btn-light me-2" (click)="onSwitch()">
+      {{ appareilStatus === 'Allumé' ? 'Eteindre' : 'Allumer' }}
+    </button>
+    <a [routerLink]="['/appareil', index]" class="btn btn-sm btn-info">Détail</a>
+  </div>
+</div>
